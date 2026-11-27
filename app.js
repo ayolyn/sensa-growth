@@ -217,7 +217,15 @@
     }
   });
 
-  // 8. Creative Upsell Margin Calculator (on creative.html)
+  // 10. FAQ Accordion
+  document.querySelectorAll('.faq-q').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      if (item) item.classList.toggle('open');
+    });
+  });
+
+  // 8. Creative Upsell Margin Calculator (removed public pricing; now shows interactive order volume estimate)
   const calcRange = document.getElementById('order-slider');
   if (calcRange) {
     const outOrders = document.getElementById('calc-orders');
@@ -225,9 +233,9 @@
     const recalc = () => {
       const orders = Number(calcRange.value);
       const adoption = Math.round(orders * 0.25); // conservative 25% checkout tick-box rate
-      const netProfit = adoption * 20; // £35 retail - £15 wholesale = £20 pure profit
-      if (outOrders) outOrders.textContent = `${orders} orders`;
-      if (outProfit) outProfit.textContent = `£${netProfit.toLocaleString()}`;
+      const netProfit = adoption;
+      if (outOrders) outOrders.textContent = `${orders} holiday orders`;
+      if (outProfit) outProfit.textContent = `~${netProfit} custom keepsake upsells`;
     };
     calcRange.addEventListener('input', recalc);
     recalc();
