@@ -3,6 +3,25 @@
    ========================================================================== */
 
 (function () {
+  // 0. Inject Twinkling Christmas Fairy Lights Garland & Festive Bokeh Orbs on every page
+  const lights = document.createElement('div');
+  lights.className = 'christmas-lights';
+  lights.setAttribute('aria-hidden', 'true');
+  const colors = ['gold', 'ruby', 'emerald', 'warm'];
+  const bulbCount = Math.min(28, Math.max(12, Math.floor(window.innerWidth / 54)));
+  for (let i = 0; i < bulbCount; i++) {
+    const b = document.createElement('span');
+    b.className = `bulb ${colors[i % colors.length]}`;
+    lights.appendChild(b);
+  }
+  document.body.prepend(lights);
+
+  const orbs = document.createElement('div');
+  orbs.className = 'festive-orbs';
+  orbs.setAttribute('aria-hidden', 'true');
+  orbs.innerHTML = '<span></span><span></span><span></span>';
+  document.body.prepend(orbs);
+
   // 1. Mobile Nav Toggle
   const toggle = document.querySelector('.nav-toggle');
   const links = document.querySelector('.nav-links');
@@ -212,5 +231,187 @@
     };
     calcRange.addEventListener('input', recalc);
     recalc();
+  }
+
+  // 9. Interactive Calendar Booking Modal (opens on any [data-book-package] click)
+  const HOST_EMAIL = 'juliusayolyn@gmail.com';
+  const modalHtml = `
+    <div class="modal-backdrop" id="booking-backdrop" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+      <div class="booking-modal">
+        <button class="modal-close" id="booking-close" aria-label="Close">✕</button>
+        <span class="card-tag">🎄 Book Your December Slot</span>
+        <h3 id="booking-title" style="font-family:var(--font-display);font-size:2rem;margin-bottom:4px;">Lock In Your Package</h3>
+        <div id="booking-pkg-pill" class="pill" style="background:rgba(229,193,88,0.18);color:var(--gold);margin-bottom:16px;font-size:0.8rem;"></div>
+
+        <form id="booking-form">
+          <div class="form-field">
+            <label for="bk-date">1. Pick a Date (December 2026)</label>
+            <input type="date" id="bk-date" required>
+          </div>
+          <div class="form-field">
+            <label>2. Pick a Time Slot (<span id="bk-tz">Local Time</span>)</label>
+            <div class="slot-grid" id="bk-slots">
+              <button type="button" class="slot-btn selected" data-time="10:00">10:00 AM</button>
+              <button type="button" class="slot-btn" data-time="11:30">11:30 AM</button>
+              <button type="button" class="slot-btn" data-time="13:00">1:00 PM</button>
+              <button type="button" class="slot-btn" data-time="15:00">3:00 PM</button>
+              <button type="button" class="slot-btn" data-time="17:00">5:00 PM</button>
+              <button type="button" class="slot-btn" data-time="19:00">7:00 PM</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="bk-name">Your Name</label>
+            <input type="text" id="bk-name" placeholder="e.g. Sarah Mitchell" required>
+          </div>
+          <div class="form-field">
+            <label for="bk-company">Business Name &amp; Website</label>
+            <input type="text" id="bk-company" placeholder="e.g. The Hamper Co (thehamperco.co.uk)" required>
+          </div>
+          <div class="form-field">
+            <label for="bk-email">Your Email</label>
+            <input type="email" id="bk-email" placeholder="you@company.com" required>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;margin-top:6px;">Confirm &amp; Open Google Calendar Invite →</button>
+        </form>
+
+        <div id="booking-done" style="display:none;text-align:center;padding:12px 0;">
+          <div style="font-size:2.4rem;margin-bottom:8px;">🎄✨</div>
+          <h3 style="margin-bottom:8px;">Calendar Invite Ready!</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:18px;">Your Google Calendar window has opened with <strong>Sensa Growth (${HOST_EMAIL})</strong> invited. You can also download the .ics file or send a quick confirmation email below.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+            <a id="bk-gcal-link" class="btn btn-gold btn-sm" target="_blank" rel="noreferrer">Open Google Calendar</a>
+            <button id="bk-ics-btn" type="button" class="btn btn-ghost btn-sm">Download .ics</button>
+            <a id="bk-mail-link" class="btn btn-ghost btn-sm">Send Email Note</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+  const backdrop = document.getElementById('booking-backdrop');
+  const closeBtn = document.getElementById('booking-close');
+  const pkgPill = document.getElementById('booking-pkg-pill');
+  const dateInput = document.getElementById('bk-date');
+  const tzLabel = document.getElementById('bk-tz');
+  const form = document.getElementById('booking-form');
+  const doneBox = document.getElementById('booking-done');
+  const slotBtns = document.querySelectorAll('#bk-slots .slot-btn');
+
+  let activePkg = 'Free Christmas Sample & Quick Kickoff';
+  let activePrice = '';
+  let selectedTime = '10:00';
+  let lastIcsContent = '';
+
+  const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  if (tzLabel) tzLabel.textContent = userTz;
+
+  // Default date = tomorrow (skipping Sunday)
+  const tomorrow = new Date(Date.now() + 86400000);
+  if (tomorrow.getDay() === 0) tomorrow.setDate(tomorrow.getDate() + 1);
+  if (dateInput) dateInput.value = tomorrow.toISOString().slice(0, 10);
+
+  slotBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      slotBtns.forEach((x) => x.classList.remove('selected'));
+      b.classList.add('selected');
+      selectedTime = b.getAttribute('data-time') || '10:00';
+    });
+  });
+
+  function openBooking(pkg, price) {
+    activePkg = pkg || 'Christmas Growth Kickoff';
+    activePrice = price || '';
+    if (pkgPill) pkgPill.textContent = activePrice ? `${activePkg} · ${activePrice}` : activePkg;
+    if (form) form.style.display = 'block';
+    if (doneBox) doneBox.style.display = 'none';
+    if (backdrop) backdrop.classList.add('open');
+  }
+
+  function closeBooking() {
+    if (backdrop) backdrop.classList.remove('open');
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', closeBooking);
+  if (backdrop) {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeBooking();
+    });
+  }
+
+  document.querySelectorAll('[data-book-package]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      openBooking(el.getAttribute('data-book-package'), el.getAttribute('data-book-price'));
+    });
+  });
+
+  function toCalStamp(dt) {
+    return dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  }
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = dateInput.value;
+      const name = document.getElementById('bk-name').value.trim();
+      const company = document.getElementById('bk-company').value.trim();
+      const email = document.getElementById('bk-email').value.trim();
+
+      const start = new Date(`${d}T${selectedTime}:00`);
+      const end = new Date(start.getTime() + 20 * 60000);
+      const title = `Sensa Growth: ${activePkg} — ${company}`;
+      const details = [
+        `Package: ${activePkg}${activePrice ? ' (' + activePrice + ')' : ''}`,
+        `Client: ${name} (${email})`,
+        `Business: ${company}`,
+        `Booked via Sensa Growth Christmas Studio`,
+      ].join('\n');
+
+      const gcalUrl =
+        'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+        `&text=${encodeURIComponent(title)}` +
+        `&dates=${toCalStamp(start)}/${toCalStamp(end)}` +
+        `&details=${encodeURIComponent(details)}` +
+        `&add=${encodeURIComponent(HOST_EMAIL)}`;
+
+      const mailUrl =
+        `mailto:${HOST_EMAIL}?subject=${encodeURIComponent('Calendar Booking: ' + activePkg + ' — ' + company)}` +
+        `&body=${encodeURIComponent(details + '\nDate & Time: ' + d + ' at ' + selectedTime + ' (' + userTz + ')')}`;
+
+      lastIcsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Sensa Growth//Christmas Studio//EN',
+        'BEGIN:VEVENT',
+        `DTSTART:${toCalStamp(start)}`,
+        `DTEND:${toCalStamp(end)}`,
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${details.replace(/\n/g, '\\n')}`,
+        `ATTENDEE:mailto:${HOST_EMAIL}`,
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+
+      document.getElementById('bk-gcal-link').href = gcalUrl;
+      document.getElementById('bk-mail-link').href = mailUrl;
+      form.style.display = 'none';
+      doneBox.style.display = 'block';
+      window.open(gcalUrl, '_blank', 'noopener');
+    });
+  }
+
+  const icsBtn = document.getElementById('bk-ics-btn');
+  if (icsBtn) {
+    icsBtn.addEventListener('click', () => {
+      if (!lastIcsContent) return;
+      const blob = new Blob([lastIcsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sensa-growth-booking.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
   }
 })();

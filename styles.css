@@ -573,6 +573,198 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   gap: 16px;
 }
 
+/* ==========================================================================
+   CHRISTMAS FAIRY LIGHTS GARLAND, FESTIVE GLOW & BOOKING MODAL
+   ========================================================================== */
+
+.christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 60;
+  padding: 0 10px;
+  overflow: hidden;
+}
+.christmas-lights::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(212, 175, 55, 0.28);
+}
+.bulb {
+  width: 10px;
+  height: 15px;
+  border-radius: 50% 50% 55% 55%;
+  margin-top: 4px;
+  position: relative;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 6px;
+  height: 5px;
+  background: #3a4f44;
+  border-radius: 2px;
+}
+.bulb.gold { background: #ffd86b; box-shadow: 0 0 12px 3px rgba(255, 216, 107, 0.85); }
+.bulb.ruby { background: #ff5c6c; box-shadow: 0 0 12px 3px rgba(255, 92, 108, 0.85); animation-delay: 0.6s; }
+.bulb.emerald { background: #34d399; box-shadow: 0 0 12px 3px rgba(52, 211, 153, 0.85); animation-delay: 1.2s; }
+.bulb.warm { background: #fff3c4; box-shadow: 0 0 14px 4px rgba(255, 243, 196, 0.9); animation-delay: 1.8s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(0.88); }
+}
+
+/* Ambient Christmas Bokeh Glow Orbs */
+.festive-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.festive-orbs span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.22;
+  animation: floatOrb 12s ease-in-out infinite alternate;
+}
+.festive-orbs span:nth-child(1) { width: 340px; height: 340px; top: -80px; left: -60px; background: #e5c158; }
+.festive-orbs span:nth-child(2) { width: 300px; height: 300px; top: 38%; right: -90px; background: #c83e4d; animation-delay: 2s; }
+.festive-orbs span:nth-child(3) { width: 380px; height: 380px; bottom: -100px; left: 25%; background: #10b981; animation-delay: 4s; }
+@keyframes floatOrb {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(30px, -25px) scale(1.12); }
+}
+
+/* Festive Card Glow & Shimmer */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(400px circle at top right, rgba(229, 193, 88, 0.12), transparent 55%);
+  pointer-events: none;
+}
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shimmer 3.8s infinite;
+}
+@keyframes shimmer {
+  0% { left: -100%; }
+  45%, 100% { left: 150%; }
+}
+
+/* Calendar Booking Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 9, 7, 0.82);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 100;
+}
+.modal-backdrop.open { display: flex; animation: fadeUp 0.25s ease; }
+.booking-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, #10231c 0%, #091511 100%);
+  border: 1px solid var(--border-bright);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72), 0 0 40px rgba(229, 193, 88, 0.16);
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+.slot-btn {
+  padding: 9px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.slot-btn:hover, .slot-btn.selected {
+  background: linear-gradient(135deg, #f3d77c, #d4a63a);
+  color: #07100d;
+  border-color: var(--gold);
+}
+.form-field { margin-bottom: 12px; }
+.form-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.form-field input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(7, 16, 13, 0.85);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+.form-field input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(229, 193, 88, 0.18);
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
