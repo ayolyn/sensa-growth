@@ -3,41 +3,287 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sensa Growth – Marketing &amp; Growth Agency</title>
-<meta name="description" content="Sensa Growth helps businesses grow with seasonal marketing campaigns, websites, creative content and project management support.">
-<style>
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1b1b1f;background:#fafafa;line-height:1.6}
-  header{background:#0f3d2e;color:#fff;padding:56px 24px;text-align:center}
-  header h1{margin:0 0 8px;font-size:2.4rem}
-  main{max-width:880px;margin:0 auto;padding:32px 24px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-  .card h3{margin-top:0;color:#0f3d2e}
-  footer{text-align:center;padding:32px 24px;color:#666;font-size:.9rem}
-  a{color:#0f3d2e}
-</style>
+<title>Sensa Growth — Christmas Growth Studio &amp; Holiday Agency</title>
+<meta name="description" content="Done-for-you Christmas newsletters, bespoke holiday songs & caricatures, 48-hour festive website makeovers, and year-end project handovers.">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <h1>Sensa Growth</h1>
-  <p>Marketing, websites, creative content and project support for growing businesses.</p>
-</header>
-<main>
-  <h2>What we do</h2>
-  <div class="grid">
-    <div class="card"><h3>Marketing &amp; Newsletters</h3><p>Seasonal email campaigns, newsletters, event promotion and sales funnels.</p></div>
-    <div class="card"><h3>Creative Studio</h3><p>Personalized greeting cards, caricatures, original songs, voiceovers and greeting videos.</p></div>
-    <div class="card"><h3>Websites &amp; Promotions</h3><p>Seasonal banners, discount implementation, landing pages and conversion optimization.</p></div>
-    <div class="card"><h3>Project Management</h3><p>Project coordination, handovers, client follow-ups, deadline tracking and workflow automation.</p></div>
-  </div>
-  <h2>About the Sensa Growth Outreach app</h2>
-  <p><strong>Sensa Growth Outreach</strong> is Sensa Growth's internal email tool. It uses the Gmail API only on Sensa Growth's own mailbox to send one-to-one business emails and to read the replies, bounces and unsubscribe requests to those emails. It does not access anyone else's account. See our <a href="privacy.html">Privacy Policy</a> for full details of what data is used and how.</p>
-  <h2>Contact</h2>
-  <p>Email: <a href="mailto:juliusayolyn@gmail.com">juliusayolyn@gmail.com</a></p>
-  <p>If you received an email from us and do not wish to hear from us again, simply reply with "unsubscribe" and you will be removed immediately.</p>
-</main>
-<footer>
-  &copy; 2026 Sensa Growth · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a>
-</footer>
+<canvas id="festive-canvas"></canvas>
+<div class="page-wrap">
+
+  <!-- Sticky Glass Navigation -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">S</span>
+        <span>Sensa Growth</span>
+      </a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="marketing.html">Newsletters</a>
+        <a href="creative.html">Creative Studio</a>
+        <a href="website.html">Web Makeovers</a>
+        <a href="projects.html">Holiday Handover</a>
+        <a href="#portfolio">Live Samples</a>
+        <a class="btn btn-gold btn-sm" href="mailto:juliusayolyn@gmail.com?subject=Free%20Christmas%20Sample%20Request">Get Free Sample</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow"><span class="pulse-dot"></span> Christmas 2026 Studio · 48-Hour Turnaround</div>
+      <h1 class="display-title">Turn December Into Your <span class="gold-text">Highest-Profit Month</span> — Without Lifting a Finger.</h1>
+      <p class="hero-sub">Four specialized holiday growth studios under one roof: high-converting Christmas newsletters, custom songs &amp; caricatures, 48-hour festive storefront makeovers, and stress-free year-end project handovers.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#portfolio">Explore Live Portfolio Samples →</a>
+        <a class="btn btn-ghost" href="#services">View All 4 Studios</a>
+      </div>
+
+      <div class="countdown-bar">
+        <div class="cd-item"><div class="cd-num" id="cd-days">--</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-item"><div class="cd-num" id="cd-hours">--</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-item"><div class="cd-num" id="cd-mins">--</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-item"><div class="cd-num" id="cd-secs">--</div><div class="cd-lbl">Secs</div></div>
+        <div style="display:flex;align-items:center;padding-left:8px;border-left:1px solid var(--border);font-size:0.82rem;color:var(--text-muted);text-align:left;">
+          Until Christmas Day 2026<br><strong style="color:var(--gold);">Every day counts in Q4.</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four Dedicated Landing Pages Hub -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="card-tag">Four Specialized Holiday Studios</span>
+        <h2 class="section-title">Pick Your Fastest December Win</h2>
+        <p class="section-sub">Each studio has its own dedicated landing page, live interactive samples, and a zero-risk free foot-in-the-door sample before you pay a cent.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card reveal">
+          <span class="card-tag">Studio 01 · Newsletters</span>
+          <h3>Christmas Marketing &amp; Newsletters</h3>
+          <p>Turn quiet subscriber lists into warm, eager December buyers with a 5-email holiday reactivation sequence in 48 hours.</p>
+          <ul class="check-list">
+            <li>5 done-for-you holiday emails</li>
+            <li>Gift voucher &amp; event funnels</li>
+            <li>Free Email #1 draft first</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm" href="marketing.html" style="width:100%;">Open Studio Page →</a>
+        </div>
+
+        <div class="card reveal">
+          <span class="card-tag">Studio 02 · Creative Gifts</span>
+          <h3>Christmas Creative Studio</h3>
+          <p>Custom Christmas songs with QR cards, editorial caricature cards, Santa voiceovers &amp; VIP greeting videos in 24 hours.</p>
+          <ul class="check-list">
+            <li>£20–£40 checkout upsell (70% margin)</li>
+            <li>Zero stock or packing work</li>
+            <li>Free 20-sec custom song sample</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm" href="creative.html" style="width:100%;">Open Studio Page →</a>
+        </div>
+
+        <div class="card reveal">
+          <span class="card-tag">Studio 03 · Websites</span>
+          <h3>Website &amp; Seasonal Promotions</h3>
+          <p>Transform a plain October storefront into a glowing, gift-ready Christmas shop window in 48 hours flat.</p>
+          <ul class="check-list">
+            <li>Festive hero banners &amp; landing page</li>
+            <li>Promo code &amp; bundle setup</li>
+            <li>Free homepage banner mockup</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm" href="website.html" style="width:100%;">Open Studio Page →</a>
+        </div>
+
+        <div class="card reveal">
+          <span class="card-tag">Studio 04 · Operations</span>
+          <h3>Project Management &amp; Handover</h3>
+          <p>Close your laptop on Dec 20 knowing every client deliverable, handover, and follow-up is covered until Jan 4.</p>
+          <ul class="check-list">
+            <li>72-hour handover pack audit</li>
+            <li>Automated client status updates</li>
+            <li>Free 1-page handover gameplan</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm" href="projects.html" style="width:100%;">Open Studio Page →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Master Portfolio Showcase -->
+  <section class="section" id="portfolio">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="card-tag">Real Interactive Portfolio Samples</span>
+        <h2 class="section-title">Don't Take Our Word For It — <span class="gold-text">Experience the Work</span></h2>
+        <p class="section-sub">Read a real Christmas newsletter, play an original custom Christmas song preview, drag our interactive Before/After website slider, and inspect a live handover board.</p>
+      </div>
+
+      <div data-tabs class="reveal">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="p-newsletter">✉ Christmas Newsletter Sample</button>
+          <button class="tab-btn" data-tab="p-music">🎵 Christmas Song &amp; Caricature</button>
+          <button class="tab-btn" data-tab="p-website">✨ Before / After Web Makeover</button>
+          <button class="tab-btn" data-tab="p-projects">📋 Holiday Handover Board</button>
+        </div>
+
+        <!-- Tab 1: Real Newsletter Sample -->
+        <div class="tab-panel active" data-panel="p-newsletter">
+          <div class="email-mockup">
+            <div class="email-chrome">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span>Inbox — December VIP Appreciation Campaign (48.2% Open Rate Blueprint)</span>
+              <span>Desktop &amp; Mobile Ready</span>
+            </div>
+            <div class="email-meta">
+              <div><strong>From:</strong> Clara at The Clifton Kitchen &lt;hello@cliftonkitchen.co.uk&gt;</div>
+              <div><strong>Subject:</strong> A warm thank-you before the December rush (and a little secret)</div>
+            </div>
+            <div class="email-body">
+              <div class="email-banner">
+                <h4>Warm Wishes from Our Table to Yours</h4>
+                <div style="font-size:0.9rem;color:#d6e5dd;">A quiet note of gratitude before the bells start ringing</div>
+              </div>
+              <p>Hi Sarah,</p>
+              <p>Everyone in your inbox this week is shouting about flash sales and countdown timers. Before things get loud, we just wanted to pause and say <strong>thank you</strong> for sharing your evenings, celebrations, and Sunday tables with us this year.</p>
+              <p>Because you've been part of our story, we set aside our <strong>12 private festive dining tables</strong> and <strong>signed Christmas Gift Vouchers</strong> for regulars first—48 hours before they go public.</p>
+              <p>Whether you're gifting an unforgettable dinner to someone you love or gathering the family around our fireplace, your spot is waiting.</p>
+              <a class="email-cta-btn" href="marketing.html">See All 3 Newsletter Samples →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Real Music Video & Caricature -->
+        <div class="tab-panel" data-panel="p-music">
+          <div class="grid-2">
+            <div class="music-player" data-music-player>
+              <div class="music-stage">
+                <img src="assets/music-video-cover.jpg" alt="Christmas Music Video Studio Preview">
+                <div class="music-overlay">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="pill" style="background:rgba(229,193,88,0.22);color:var(--gold);">ORIGINAL STUDIO PREVIEW</span>
+                    <span style="font-size:0.78rem;color:#e5e7eb;">24-Hour Custom Turnaround</span>
+                  </div>
+                  <div class="lyric-line" data-lyric>♪ Click Play to preview a live custom Christmas song melody &amp; animated lyrics ♪</div>
+                  <div class="visualizer">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="music-controls">
+                <button class="btn btn-gold btn-sm" data-play-btn>▶ Play Sample Christmas Song</button>
+                <a class="btn btn-ghost btn-sm" href="creative.html">Open Creative Studio →</a>
+              </div>
+            </div>
+
+            <div class="card" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;">
+              <img src="assets/caricature-card.jpg" alt="Bespoke Christmas Caricature Greeting Card Sample" style="width:100%;border-radius:12px;margin-bottom:14px;object-fit:cover;max-height:285px;">
+              <div>
+                <span class="card-tag">Bespoke Keepsake Card</span>
+                <h3 style="margin-bottom:6px;">Custom Family &amp; Corporate Caricature Cards</h3>
+                <p style="margin-bottom:12px;">Printed with a scannable QR code that plays a personalized Christmas song. Hamper &amp; gift brands upsell this at £25–£40 with 70%+ margin.</p>
+                <a class="btn btn-gold btn-sm" href="creative.html">Calculate Your Extra December Profit →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Interactive Website Before / After -->
+        <div class="tab-panel" data-panel="p-website">
+          <div class="compare-wrap">
+            <span class="compare-badge left">Before: Plain October Site</span>
+            <span class="compare-badge right">After: 48h Festive Makeover</span>
+            <div class="compare-layer compare-before">
+              <div style="max-width:440px;">
+                <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:#6b7280;margin-bottom:8px;">Generic Storefront</div>
+                <h3 style="font-size:2rem;color:#1f2937;margin-bottom:10px;">Welcome to Our Online Shop</h3>
+                <p style="color:#4b5563;font-size:0.95rem;margin-bottom:18px;">Browse our regular everyday catalogue. No Christmas banner, no gift bundles, no festive urgency — December shoppers bounce in 6 seconds.</p>
+                <span style="display:inline-block;padding:10px 18px;background:#9ca3af;color:#fff;border-radius:6px;font-size:0.85rem;">View Products</span>
+              </div>
+            </div>
+            <div class="compare-layer compare-after">
+              <img src="assets/festive-storefront.jpg" alt="Luxury Festive Christmas Website Makeover">
+            </div>
+            <div class="compare-divider"><div class="compare-knob">⇄</div></div>
+            <input class="compare-range" type="range" min="5" max="95" value="48" aria-label="Compare before and after website">
+          </div>
+          <div style="text-align:center;margin-top:18px;">
+            <a class="btn btn-gold" href="website.html">Drag Slider Above · Request a Free Mockup for Your Site →</a>
+          </div>
+        </div>
+
+        <!-- Tab 4: Holiday Handover Board -->
+        <div class="tab-panel" data-panel="p-projects">
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+              <div>
+                <span class="card-tag">Live Client Handover System</span>
+                <h3 style="margin:0;">Agency Holiday Coverage Board (Dec 15 – Jan 4)</h3>
+              </div>
+              <a class="btn btn-gold btn-sm" href="projects.html">See Full Handover Pack →</a>
+            </div>
+            <div class="kanban">
+              <div class="kanban-col">
+                <h4>1. 72h Pre-Holiday Audit</h4>
+                <div class="kanban-task"><strong>Acme SaaS Web Redesign</strong><br><span style="color:var(--text-muted);">Owner mapped · Staging link verified</span><br><span class="pill">Handover Doc Ready</span></div>
+                <div class="kanban-task"><strong>Q4 Paid Ads Reporting</strong><br><span style="color:var(--text-muted);">Automated Dec 22 client summary queued</span><br><span class="pill">Auto-Followup Active</span></div>
+              </div>
+              <div class="kanban-col">
+                <h4>2. Dec 20–Jan 4 Coverage</h4>
+                <div class="kanban-task"><strong>Client Inbox Triage</strong><br><span style="color:var(--text-muted);">Daily 2-hour SLA check by Sensa coordinator</span><br><span class="pill">Zero Missed Replies</span></div>
+                <div class="kanban-task"><strong>Urgent Bug Escalation</strong><br><span style="color:var(--text-muted);">Clear severity rules — founders undisturbed</span><br><span class="pill">Peace of Mind</span></div>
+              </div>
+              <div class="kanban-col">
+                <h4>3. Smooth Jan 4 Restart</h4>
+                <div class="kanban-task"><strong>Week-1 Sprint Kickoff Brief</strong><br><span style="color:var(--text-muted);">All approvals &amp; client feedback organized</span><br><span class="pill">Ready Day 1</span></div>
+                <div class="kanban-task"><strong>Zero Unclosed Loops</strong><br><span style="color:var(--text-muted);">Founder returns rested, not buried</span><br><span class="pill">100% Tracked</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Godfather Guarantee CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="card reveal" style="text-align:center;padding:52px 28px;background:linear-gradient(135deg, rgba(16,44,33,0.9), rgba(10,24,19,0.95));border-color:var(--border-bright);">
+        <span class="card-tag">Zero-Risk Godfather Guarantee</span>
+        <h2 class="section-title">See Your Custom Sample <span class="gold-text">Before Paying a Penny</span></h2>
+        <p class="section-sub" style="max-width:620px;margin:0 auto 28px;">Tell us which studio fits your December goal. We'll build your free custom sample (Email #1 draft, 20-sec custom song, homepage banner mockup, or 1-page handover plan) in 24 hours.</p>
+        <div class="hero-cta" style="margin-bottom:0;">
+          <a class="btn btn-gold" href="mailto:juliusayolyn@gmail.com?subject=Free%20Christmas%20Sample%20Request&body=Hi%20Julius%2C%0A%0AI'd%20love%20to%20see%20a%20free%20sample%20for%20my%20business%3A%0A-%20Company%20%2F%20Website%3A%20%0A-%20Studio%20interested%20in%20(Newsletters%20%2F%20Creative%20%2F%20Website%20%2F%20Handover)%3A%20">Request Your Free Custom Sample →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text);">Sensa Growth</strong> · Christmas Growth &amp; Creative Agency<br>
+        Contact: <a href="mailto:juliusayolyn@gmail.com">juliusayolyn@gmail.com</a>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="marketing.html">Newsletters</a>
+        <a href="creative.html">Creative Studio</a>
+        <a href="website.html">Web Makeovers</a>
+        <a href="projects.html">Holiday Handover</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script src="app.js"></script>
 </body>
 </html>
